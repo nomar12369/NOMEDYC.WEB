@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomedyc | Equipos Médicos</title>
+    <!-- Fuente moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --primary: #004e69;    /* Azul oscuro */
+            --secondary: #00c2b2;  /* Turquesa */
+            --bg-light: #f8f9fa;   /* Gris muy claro */
+            --bg-section: #eef2f6; /* Gris azulado para secciones */
+            --text-dark: #333;
+            --white: #ffffff;
+            --success: #28a745;    /* Verde éxito */
+            --danger: #ff4d4d;     /* Rojo borrar */
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            background-color: var(--primary);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ESTILO DE LOGO (CÁPSULA PREMIUM) */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--white);
+            padding: 8px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .logo-container:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 194, 178, 0.4);
+            border-color: rgba(0, 194, 178, 0.5);
+        }
+        .nav-logo { height: 45px; width: 45px; border-radius: 50%; object-fit: cover; }
+        .logo-divider { width: 1px; height: 24px; background-color: #e0e0e0; }
+        .brand-name { color: var(--primary); font-weight: 800; font-size: 1.4rem; letter-spacing: 1.5px; text-transform: uppercase; }
+
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 85vh; 
+            background: radial-gradient(circle at center, #006a8e 0%, #004e69 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .flying-logo { transition: transform 0.1s ease-out; }
+
+        .decoration-circle { position: absolute; background: rgba(255, 255, 255, 0.05); border-radius: 50%; z-index: 0; }
+        .circle-1 { width: 300px; height: 300px; top: -50px; right: -50px; }
+        .circle-2 { width: 150px; height: 150px; bottom: 15%; left: 5%; }
+        .circle-3 { width: 80px; height: 80px; top: 20%; left: 20%; background: rgba(0, 194, 178, 0.2); }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { from { transform: scale(1); opacity: 0.3; } to { transform: scale(1.1); opacity: 0.6; } }
+        @keyframes latido { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* --- BUSCADOR --- */
+        .search-wrapper {
+            max-width: 700px;
+            margin: -40px auto 40px;
+            position: relative;
+            z-index: 500;
+            padding: 0 20px;
+        }
+        .search-container {
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 50px;
+            background: white;
+        }
+        .search-input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .search-input:focus { border-color: var(--secondary); }
+        .search-icon { position: absolute; right: 25px; top: 50%; transform: translateY(-50%); color: #aaa; font-size: 1.2rem; }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            color: #666;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 10px rgba(0, 194, 178, 0.3);
+        }
+
+        .suggestions-list {
+            position: absolute; top: 100%; left: 0; width: 100%; background: white; border: 1px solid #eee; border-top: none; border-radius: 0 0 20px 20px; max-height: 250px; overflow-y: auto; z-index: 1000; list-style: none; padding: 0; margin: 0; display: none; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .suggestions-list li { padding: 12px 25px; cursor: pointer; border-bottom: 1px solid #f8f8f8; text-align: left; color: #555; transition: background 0.2s; }
+        .suggestions-list li:hover { background-color: #e0f7fa; color: var(--primary); font-weight: 600; }
+
+        /* --- CATÁLOGO --- */
+        .section-title { text-align: center; font-size: 2rem; color: var(--primary); margin: 40px 0 30px; border-bottom: 3px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center;}
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding-bottom: 40px; text-align: left; }
+
+        .product-card {
+            background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; opacity: 0; transform: translateY(50px); transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.3s;
+        }
+        .product-card.active { opacity: 1; transform: translateY(0); }
+        .product-card:hover { transform: translateY(-10px) !important; border-color: var(--secondary); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .product-image { height: 200px; background-color: #fff; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f0f0f0; overflow: hidden; position: relative; }
+        
+        /* Imágenes normales */
+        .product-image img.single-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.5s ease; cursor: zoom-in; }
+
+        /* GALERÍA DESLIZABLE */
+        .product-image-slider {
+            display: flex;
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory;
+            width: 100%;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        
+        .product-image-slider img {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            object-fit: contain;
+            padding: 10px;
+            width: 100%;
+            height: 100%;
+            cursor: zoom-in;
+        }
+
+        /* FLECHA SUTIL */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            right: 10px; 
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: bold;
+            line-height: 1;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .product-image:hover .slider-arrow { opacity: 1; }
+        .slider-arrow:hover { background: white; color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.15); transform: translateY(-50%) scale(1.1); }
+
+        .product-image span { font-size: 3rem; color: #ddd; }
+        
+        .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-name { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+        
+        .stock-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stock-ok { background-color: #e8f5e9; color: #2e7d32; }
+        .stock-low { background-color: #fff3e0; color: #ef6c00; }
+        .stock-out { background-color: #ffebee; color: #c62828; }
+
+        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 10px; line-height: 1.4; font-weight: 300; }
+        .product-price { font-size: 1.3rem; color: var(--primary); font-weight: 700; margin-bottom: 15px; }
+
+        .btn-buy { display: block; width: 100%; padding: 10px; background-color: var(--primary); color: white; text-align: center; text-decoration: none; border-radius: 8px; transition: 0.3s; cursor: pointer; border: none; font-family: inherit; font-size: 1rem; }
+        .btn-buy:hover { background-color: var(--secondary); }
+        .btn-disabled { background-color: #ccc; pointer-events: none; opacity: 0.7; }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none; 
+            position: fixed;
+            z-index: 3000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+        
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            background: white;
+        }
+        .lightbox.active .lightbox-img { transform: scale(1); }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 50%;
+        }
+        .lightbox-close:hover { background: rgba(255,255,255,0.3); color: white; }
+        
+        .lightbox-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials-section { background-color: white; padding: 60px 20px; margin-top: 40px; text-align: center; border-top: 1px solid #eee; }
+        .review-form-container { background: #fdfdfd; max-width: 500px; margin: 0 auto 50px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .review-form-container h3 { margin-top: 0; color: var(--primary); }
+        .review-form-container input, .review-form-container textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; resize: vertical; }
+        .rating-input { font-size: 2.5rem; color: #ddd; cursor: pointer; margin-bottom: 15px; display: inline-block; }
+        .rating-input span { transition: color 0.2s; }
+        .rating-input span.active { color: gold; }
+        .testimonials-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px; }
+        .testimonial-card { background: #f9f9f9; padding: 20px; border-radius: 15px; width: 300px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); animation: fadeInUp 0.5s ease-out; position: relative; }
+        .delete-btn { position: absolute; top: 10px; right: 10px; background: var(--danger); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 25px; text-align: center; padding: 0; opacity: 0.6; transition: 0.3s; }
+        .delete-btn:hover { opacity: 1; transform: scale(1.1); }
+        .testimonial-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .t-stars { color: gold; }
+        .t-date { font-size: 0.8rem; color: #999; }
+
+        /* --- TOAST --- */
+        .toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 50px; padding: 16px; position: fixed; z-index: 2000; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 17px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.5s, bottom 0.5s; }
+        .toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+        .toast.success { background-color: var(--success); }
+        .toast.danger { background-color: var(--danger); }
+
+        /* --- FOOTER --- */
+        #contacto-info { background-color: #f4f4f4; color: #333; padding: 60px 20px; }
+        footer { background-color: var(--primary); color: rgba(255,255,255,0.8); padding: 60px 20px 20px; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .footer-col h3 { color: white; margin-bottom: 20px; font-size: 1.2rem; border-left: 3px solid var(--secondary); padding-left: 10px; }
+        .footer-col p { margin-bottom: 10px; }
+        .footer-links a { display: block; color: rgba(255,255,255,0.7); text-decoration: none; margin-bottom: 8px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--secondary); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding-top: 20px; color: rgba(255,255,255,0.5); }
+
+        /* --- FLOTANTES --- */
+        .floating-btn { position: fixed; right: 30px; width: 60px; height: 60px; border-radius: 50%; text-align: center; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s; color: white; }
+        .floating-btn:hover { transform: scale(1.1); }
+        .btn-whatsapp { bottom: 30px; background-color: #25d366; animation: latido 2s infinite; }
+        .btn-instagram { bottom: 100px; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .btn-back-top { position: fixed; bottom: 170px; right: 35px; background-color: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 999; transition: 0.3s; }
+        .btn-back-top:hover { background-color: var(--secondary); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; height: auto; padding: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; margin-top: 15px; gap: 15px; }
+            .hero h1 { font-size: 2.5rem; }
+            .search-wrapper { margin-top: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LIGHTBOX CONTAINER -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.jpeg" alt="Nomedyc Logo" class="nav-logo">
+            <div class="logo-divider"></div>
+            <span class="brand-name">NOMEDYC</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#testimonios">Opiniones</a></li>
+            <li><a href="#contacto-info">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="decoration-circle circle-1" style="animation: pulse 4s infinite alternate;"></div>
+        <div class="decoration-circle circle-2" style="animation: pulse 6s infinite alternate;"></div>
+        <div class="decoration-circle circle-3"></div>
+
+        <img src="logo.jpeg" id="logo-interactivo" class="flying-logo" alt="Logo dinámico"
+            style="position: absolute; top: 50%; left: 20px; width: 150px !important; height: 150px !important; object-fit: cover; border-radius: 50%; border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 10; transform: translateY(-50%);">
+
+        <div style="position: relative; z-index: 2; animation: fadeInUp 1.5s ease-out;">
+            <h1 style="font-size: 3.5rem; text-shadow: 0 4px 15px rgba(0,0,0,0.4);">Equipos Médicos y Salud</h1>
+            <p style="font-size: 1.4rem; margin-bottom: 35px; font-weight: 300; opacity: 0.95;">Tecnología y bienestar al alcance de tus manos.</p>
+            <button onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'});" class="btn-buy" style="background-color: white; color: var(--primary); padding: 15px 40px; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 2px solid white; display: inline-block; width: auto; font-weight: bold;">Ver Catálogo Completo</button>
+        </div>
+
+        <div style="position: absolute; bottom: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0;">
+            <svg position="relative" display="block" width="calc(100% + 1.3px)" height="120px" transform="rotate(180)" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f8f9fa"></path>
+            </svg>
+        </div>
+    </section>
+
+    <div class="search-wrapper">
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" onkeyup="filterProducts()" placeholder="¿Qué estás buscando? (Ej. Rodillera, Tensiometro...)" autocomplete="off">
+            <span class="search-icon">🔍</span>
+            <ul id="suggestionsList" class="suggestions-list"></ul>
+        </div>
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterByCategory('all', this)">Todos</button>
+            <button class="filter-btn" onclick="filterByCategory('diagnostico', this)">Diagnóstico</button>
+            <button class="filter-btn" onclick="filterByCategory('ortopedia', this)">Ortopedia</button>
+            <button class="filter-btn" onclick="filterByCategory('bienestar', this)">Bienestar</button>
+        </div>
+    </div>
+
+    <div class="container" id="catalogo">
+        
+        <!-- SECCIÓN 1 -->
+        <div id="cat-diagnostico" class="category-section">
+            <h2 class="section-title">Diagnóstico y Medición</h2>
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <div class="product-image"><img src="termometro.png" alt="Termómetro" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Termómetro Digital</div>
+                        <p class="product-desc">Medición precisa y rápida de temperatura corporal.</p>
+                        <div class="product-price">$ 4.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="oximetro.png" alt="Oxímetro" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Oxímetro Digital</div>
+                        <p class="product-desc">Monitoreo instantáneo de oxígeno en sangre y pulso.</p>
+                        <div class="product-price">$ 12.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <!-- BALANZA CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-image-slider" id="slider-balanza">
+                            <img src="bascula.png" alt="Balanza Vista 1" class="gallery-img">
+                            <img src="balanza caja.png" alt="Balanza Caja" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-balanza')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Balanza Digital</div>
+                        <p class="product-desc">Plataforma de vidrio templado resistente. Hasta 180kg.</p>
+                        <div class="product-price">$ 19.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <!-- TENSIÓMETRO DIGITAL CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-image-slider" id="slider-tensiometro">
+                            <img src="tensiometro digital.png" alt="Tensiómetro Digital 1" class="gallery-img">
+                            <img src="tensiometro sin voz.png" alt="Tensiómetro Digital 2" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-tensiometro')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Tensiómetro Digital</div>
+                        <p class="product-desc">Medición automática de presión arterial y ritmo cardíaco.</p>
+                        <div class="product-price">$ 26.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <!-- TENSIÓMETRO CON VOZ CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-image-slider" id="slider-tensiometro-voz">
+                            <img src="tensiometro con voz.png" alt="Tensiómetro Voz 1" class="gallery-img">
+                            <img src="tensiometro.png" alt="Tensiómetro Voz 2" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-tensiometro-voz')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Tensiómetro con Voz</div>
+                        <p class="product-desc">Te indica los resultados hablando. Pantalla grande retroiluminada.</p>
+                        <div class="product-price">$ 28.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                 <div class="product-card">
+                    <div class="product-image"><img src="nebulizador.png" alt="Nebulizador Portátil" class="single-img" onerror="this.src='https://via.placeholder.com/200x200?text=Nebulizador'"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Nebulizador Portátil</div>
+                        <p class="product-desc">Equipo compacto para nebulización respiratoria.</p>
+                        <div class="product-price">$ 18.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                 <!-- ESTETOSCOPIO 1 -->
+                <div class="product-card">
+                    <div class="product-image"><img src="littmann master.png" alt="Estetoscopio Master" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Estetoscopio Littmann Master Cardiology</div>
+                        <p class="product-desc">Acústica superior para profesionales exigentes.</p>
+                        <div class="product-price">$ 55.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <!-- ESTETOSCOPIO 2 CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                         <div class="product-image-slider" id="slider-estetoscopio">
+                            <img src="littmanniv.png" alt="Estetoscopio IV" class="gallery-img">
+                            <img src="littmann gris.png" alt="Estetoscopio Gris" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-estetoscopio')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Estetoscopio Cardiology IV</div>
+                        <p class="product-desc">Versatilidad y rendimiento acústico excepcional.</p>
+                        <div class="product-price">$ 55.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <div id="cat-ortopedia" class="category-section">
+            <h2 class="section-title">Ortopedia y Rehabilitación</h2>
+            <div class="products-grid">
+                
+                <!-- RODILLERA ELÁSTICA CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                         <div class="product-image-slider" id="slider-rodillera-elastica">
+                            <img src="rodillera.png" alt="Rodillera Elástica" class="gallery-img">
+                            <img src="rodillera gris.png" alt="Rodillera Elástica Gris" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-rodillera-elastica')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Rodillera Elástica</div>
+                        <p class="product-desc">Tejido transpirable. Soporte leve para dolor articular.</p>
+                        <div class="product-price">$ 8.80</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="banda.png" alt="Banda Elástica" class="single-img" onerror="this.src='banda.jpg'"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Banda Elástica para Estirar</div>
+                        <p class="product-desc">Resistencia media. Perfecta para fisioterapia y yoga.</p>
+                        <div class="product-price">$ 9.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="muneca.png" alt="Inmovilizador Muñeca" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Inmovilizador de Muñeca Izq. y Der.</div>
+                        <p class="product-desc">Férula metálica removible. Ajustable para ambas manos.</p>
+                        <div class="product-price">$ 14.80</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="rodillera ajustable.png" alt="Rodillera Compresión" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Rodillera de Compresión Ajustable</div>
+                        <p class="product-desc">Bandas cruzadas ajustables. Mejora la circulación.</p>
+                        <div class="product-price">$ 15.00</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="inmovilizador de hombro.png" alt="Inmovilizador Hombro" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Inmovilizador de Hombro con Cabestrillo Pediátrico</div>
+                        <p class="product-desc">Cabestrillo acolchado con banda torácica para niños.</p>
+                        <div class="product-price">$ 19.90</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="inmovilizador de hombro.png" alt="Inmovilizador Hombro" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Inmovilizador de Hombro con Cabestrillo Adulto</div>
+                        <p class="product-desc">Inmovilización total del hombro y brazo. Tela fresca.</p>
+                        <div class="product-price">$ 19.90</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="rodillera articulada.png" alt="Rodillera Articulada" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Rodillera Articulada</div>
+                        <p class="product-desc">Bisagras de acero laterales. Máxima estabilidad para ligamentos.</p>
+                        <div class="product-price">$ 18.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <div id="cat-bienestar" class="category-section">
+            <h2 class="section-title">Bienestar y Fitness</h2>
+            <div class="products-grid">
+                
+                <!-- GUANTES CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                         <div class="product-image-slider" id="slider-guantes">
+                            <img src="guantes de gym.png" alt="Guantes Gym" class="gallery-img">
+                            <img src="guantes gris.png" alt="Guantes Gris" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-guantes')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Guantes para Entrenamiento de Gym</div>
+                        <p class="product-desc">Palma acolchada y muñequera ajustable. Evita callos.</p>
+                        <div class="product-price">$ 8.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <!-- MASAJEADOR CON GALERÍA -->
+                <div class="product-card">
+                    <div class="product-image">
+                         <div class="product-image-slider" id="slider-masajeador">
+                            <img src="masajeador.png" alt="Masajeador" class="gallery-img">
+                            <img src="masajeador partes.png" alt="Partes Masajeador" class="gallery-img">
+                        </div>
+                        <button class="slider-arrow" onclick="nextSlide('slider-masajeador')" title="Ver siguiente">❯</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Masajeador Fisioterapéutico</div>
+                        <p class="product-desc">Alivio profundo para músculos tensos y doloridos.</p>
+                        <div class="product-price">$ 18.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="planta de gel puente.png" alt="Plantilla Puente" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Plantilla de Gel para Puente del Pie</div>
+                        <p class="product-desc">Soporte especial para el arco del pie. Gris y Azul.</p>
+                        <div class="product-price">$ 8.50</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="plantilla.png" alt="Plantillas S-M" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Plantilla Gel (S-M)</div>
+                        <p class="product-desc">Confort y amortiguación para tallas pequeñas/medianas 36-42 .(Damas) </p>
+                        <div class="product-price">$ 14.20</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><img src="plantillas.png" alt="Plantillas L-XL" class="single-img"></div>
+                    <div class="product-info">
+                        <span class="stock-badge stock-ok">Disponible</span>
+                        <div class="product-name">Plantilla Gel (L-XL)</div>
+                        <p class="product-desc">Para tallas grandes /40-45 (Caballeros). Confort todo el día.</p>
+                        <div class="product-price">$ 14.20</div>
+                        <button onclick="enviarPedido(this)" class="btn-buy">Pedir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div> <!-- FIN DEL CATALOG WRAPPER -->
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="testimonials-section">
+        <h2 class="section-title">Opiniones de Clientes</h2>
+        
+        <div class="review-form-container">
+            <h3>¡Danos tu opinión!</h3>
+            <p style="font-size: 0.9rem; color: #777; margin-bottom: 15px;">Tu comentario ayuda a otros clientes.</p>
+            
+            <div class="rating-input" id="starContainer">
+                <span onclick="rate(1)">★</span>
+                <span onclick="rate(2)">★</span>
+                <span onclick="rate(3)">★</span>
+                <span onclick="rate(4)">★</span>
+                <span onclick="rate(5)">★</span>
+            </div>
+            <input type="hidden" id="ratingValue" value="0">
+            <input type="text" id="reviewName" placeholder="Tu Nombre" required>
+            <textarea id="reviewText" rows="3" placeholder="Cuéntanos tu experiencia..." required></textarea>
+            <button onclick="addReview()" class="btn-buy" style="width: 100%; border:none; font-size: 1rem; cursor: pointer;">Enviar Calificación</button>
+        </div>
+
+        <div class="testimonials-grid" id="reviewsGrid">
+            <p id="noReviewsMsg" style="width: 100%; opacity: 0.6; margin-top: 20px;">Aún no hay opiniones. ¡Sé el primero en calificar!</p>
+        </div>
+    </section>
+
+    <section id="contacto-info">
+        <div class="contact-container">
+            <h2 style="margin-bottom: 30px;">Contáctanos</h2>
+            <div class="contact-card">
+                <p><strong>📞 Teléfono:</strong><br> +58 412-6892513</p>
+                <p><strong>📧 Correo:</strong><br> nomar.my19@gmail.com</p>
+                <p><strong>📍 Dirección:</strong><br> PUERTO ORDAZ - ESTADO BOLIVAR</p>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="https://wa.me/584126892513" style="text-decoration: none; color: white; border: 1px solid white; padding: 10px 20px; border-radius: 30px; background: var(--primary);">
+                    Ir al Chat de WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>NOMEDYC</h3>
+                <p>Tu aliado confiable en equipos médicos y bienestar. Calidad garantizada y atención personalizada.</p>
+                <p>📍 Venezuela</p>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <div class="footer-links">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#catalogo">Catálogo</a>
+                    <a href="#testimonios">Opiniones</a>
+                    <a href="#contacto-info">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>📞 +58 412-6892513</p>
+                <p>📧 nomar.my19@gmail.com</p>
+                <p>🕒 Lun - Dom: 8am - 6pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nomedyc. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICACIÓN -->
+    <div id="toast" class="toast success">Mensaje aquí</div>
+
+    <!-- BOTONES FLOTANTES -->
+    <button onclick="topFunction()" id="btnBackToTop" class="btn-back-top" title="Volver arriba">↑</button>
+    <a href="https://www.instagram.com/nomo_medico?igsh=MWZpaHc3Nm1xZXkyYg==" class="floating-btn btn-instagram" target="_blank">
+        <svg width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.234-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        let allProducts = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReviews(); 
+            const nameElements = document.querySelectorAll('.product-name');
+            nameElements.forEach(el => {
+                if(!allProducts.includes(el.innerText)) {
+                    allProducts.push(el.innerText);
+                }
+            });
+
+            // LIGHTBOX LOGIC MEJORADO
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            // Ahora asignamos el listener a CUALQUIER imagen dentro de un product-image
+            // y verificamos si el usuario estaba deslizando antes de abrir el lightbox
+            document.querySelectorAll('.product-image img').forEach(img => {
+                // Detectar si es un clic o un arrastre
+                let isDragging = false;
+
+                img.addEventListener('mousedown', () => isDragging = false);
+                img.addEventListener('mousemove', () => isDragging = true);
+                
+                img.addEventListener('click', (e) => {
+                    // Si fue solo un clic y no un arrastre
+                    if (!isDragging) {
+                        lightbox.classList.add('active');
+                        lightboxImg.src = img.src;
+                        const productCard = img.closest('.product-card');
+                        if(productCard){
+                            const name = productCard.querySelector('.product-name').innerText;
+                            lightboxCaption.innerText = name;
+                        } else {
+                         lightboxCaption.innerText = "";
+                    }
+                    }
+                });
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target !== lightboxImg) {
+                    lightbox.classList.remove('active');
+                }
+            });
+        });
+        
+        function closeLightbox() {
+             document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Movimiento Logo
+        window.addEventListener('scroll', function() {
+            var logo = document.getElementById('logo-interactivo');
+            if (!logo) return; 
+            var scrollPosition = window.scrollY; 
+            logo.style.transform = 'translateY(-50%) translateX(' + (scrollPosition * 2.5) + 'px) rotate(' + (scrollPosition * 0.5) + 'deg)';
+        });
+
+        // Scroll Reveal
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.product-card');
+            for(var i = 0; i < reveals.length; i++){
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 100;
+                if(revealTop < windowHeight - revealPoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal();
+
+        // LÓGICA DE FILTRADO POR BOTONES
+        function filterByCategory(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const sections = document.querySelectorAll('.category-section');
+            sections.forEach(section => {
+                if(category === 'all') {
+                    section.style.display = 'block';
+                } else {
+                    if(section.id === 'cat-' + category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                }
+            });
+            reveal(); 
+        }
+
+        // BUSCADOR + SUGERENCIAS + SCROLL
+        function filterProducts() {
+            var input = document.getElementById("searchInput");
+            var filter = input.value.toUpperCase();
+            var cards = document.getElementsByClassName("product-card");
+            
+            document.querySelectorAll('.category-section').forEach(s => s.style.display = 'block');
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+
+            for (var i = 0; i < cards.length; i++) {
+                var title = cards[i].querySelector(".product-name");
+                if (title.innerText.toUpperCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+            reveal();
+            showSuggestions(input.value);
+        }
+
+        function showSuggestions(text) {
+            const list = document.getElementById('suggestionsList');
+            list.innerHTML = ''; 
+            if(!text) { list.style.display = 'none'; return; }
+            const matches = allProducts.filter(product => product.toLowerCase().includes(text.toLowerCase()));
+            if(matches.length > 0) {
+                matches.forEach(match => {
+                    const li = document.createElement('li');
+                    li.textContent = match;
+                    li.onclick = () => {
+                        document.getElementById('searchInput').value = match; 
+                        filterProducts(); 
+                        list.style.display = 'none'; 
+                        scrollToProduct(match);
+                    };
+                    list.appendChild(li);
+                });
+                list.style.display = 'block';
+            } else {
+                list.style.display = 'none';
+            }
+        }
+
+        function scrollToProduct(productName) {
+            const cards = document.getElementsByClassName("product-card");
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].querySelector(".product-name").innerText;
+                if (title.includes(productName) && cards[i].style.display !== 'none') {
+                    cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    cards[i].style.transition = "box-shadow 0.5s, transform 0.5s";
+                    cards[i].style.boxShadow = "0 0 20px var(--secondary)";
+                    cards[i].style.transform = "scale(1.05)";
+                    setTimeout(() => { cards[i].style.boxShadow = ""; cards[i].style.transform = ""; }, 1500);
+                    break; 
+                }
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-container')) {
+                document.getElementById('suggestionsList').style.display = 'none';
+            }
+        });
+
+        // BOTÓN VOLVER ARRIBA
+        var mybutton = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                mybutton.style.display = "flex";
+            } else {
+                mybutton.style.display = "none";
+            }
+            var logo = document.getElementById('logo-interactivo');
+            if (logo) {
+                var scrollPosition = window.scrollY; 
+                logo.style.transform = 'translateY(-50%) translateX(' + (scrollPosition * 2.5) + 'px) rotate(' + (scrollPosition * 0.5) + 'deg)';
+            }
+        };
+        function topFunction() { document.body.scrollTop = 0; document.documentElement.scrollTop = 0; }
+
+        // TOAST
+        function showToast(msg, type='success') {
+            var x = document.getElementById("toast");
+            x.textContent = msg;
+            x.className = "toast show " + type;
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // RESEÑAS Y BORRADO
+        function rate(n) {
+            document.getElementById('ratingValue').value = n;
+            let stars = document.getElementById('starContainer').children;
+            for (let i = 0; i < stars.length; i++) {
+                if (i < n) stars[i].classList.add('active');
+                else stars[i].classList.remove('active');
+            }
+        }
+
+        function addReview() {
+            const name = document.getElementById('reviewName').value;
+            const text = document.getElementById('reviewText').value;
+            const rating = document.getElementById('ratingValue').value;
+            if(name === "" || text === "" || rating === "0") {
+                alert("Por favor completa todos los campos.");
+                return;
+            }
+            const review = { name: name, text: text, rating: rating, date: new Date().toLocaleDateString() };
+            let reviews = JSON.parse(localStorage.getItem('nomedycReviews')) || [];
+            reviews.push(review);
+            localStorage.setItem('nomedycReviews', JSON.stringify(reviews));
+            
+            // Recargar todo para actualizar índices
+            loadReviews();
+            
+            document.getElementById('reviewName').value = "";
+            document.getElementById('reviewText').value = "";
+            rate(0); 
+            showToast("¡Gracias por tu opinión! ⭐");
+        }
+
+        function deleteReview(index) {
+            if(confirm("¿Estás seguro de que quieres borrar esta opinión?")) {
+                let reviews = JSON.parse(localStorage.getItem('nomedycReviews')) || [];
+                reviews.splice(index, 1); 
+                localStorage.setItem('nomedycReviews', JSON.stringify(reviews));
+                loadReviews(); 
+                showToast("Opinión eliminada 🗑️", "danger");
+            }
+        }
+
+        function renderReview(review, index) {
+            const container = document.getElementById('reviewsGrid');
+            let starsHtml = "";
+            for(let i=0; i<review.rating; i++) starsHtml += "★";
+            
+            const card = document.createElement('div');
+            card.className = 'testimonial-card';
+            
+            // AQUÍ AGREGAMOS EL BOTÓN DE BORRAR CON EL ÍNDICE
+            card.innerHTML = `
+                <button onclick="deleteReview(${index})" class="delete-btn" title="Borrar opinión">×</button>
+                <div class="testimonial-header">
+                    <span class="t-stars">${starsHtml}</span>
+                    <span class="t-date">${review.date}</span>
+                </div>
+                <p>"${review.text}"</p>
+                <strong>- ${review.name}</strong>
+            `;
+            container.prepend(card); 
+        }
+
+        function loadReviews() {
+            const container = document.getElementById('reviewsGrid');
+            container.innerHTML = '<p id="noReviewsMsg" style="width: 100%; opacity: 0.6; margin-top: 20px; display:none;">Aún no hay opiniones. ¡Sé el primero en calificar!</p>';
+            
+            let reviews = JSON.parse(localStorage.getItem('nomedycReviews')) || [];
+            
+            if (reviews.length > 0) {
+                document.getElementById('noReviewsMsg').style.display = 'none';
+                // Iteramos y renderizamos.
+                reviews.forEach((review, index) => renderReview(review, index));
+            } else {
+                document.getElementById('noReviewsMsg').style.display = 'block';
+            }
+        }
+
+        // FUNCIÓN PARA MOVER LA GALERÍA DE FOTOS
+        function nextSlide(sliderId) {
+            const slider = document.getElementById(sliderId);
+            const width = slider.clientWidth;
+            const newScroll = slider.scrollLeft + width;
+            
+            // Si estamos al final (o muy cerca), volvemos al principio
+            if (newScroll >= slider.scrollWidth - 5) { 
+                slider.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                slider.scrollBy({ left: width, behavior: 'smooth' });
+            }
+        }
+
+        // FUNCIÓN DE PEDIDOS INTELIGENTES (NUEVA)
+        function enviarPedido(btn) {
+            const card = btn.closest('.product-card');
+            const title = card.querySelector('.product-name').innerText;
+            const price = card.querySelector('.product-price').innerText;
+            
+            // Obtener la URL de la imagen (si está online, será un link válido)
+            // Intenta encontrar la primera imagen dentro de la tarjeta
+            const imgObj = card.querySelector('.product-image img');
+            let imgUrl = "";
+            if (imgObj) {
+                imgUrl = imgObj.src; 
+            }
+
+            const phoneNumber = "584126892513";
+            
+            // Mensaje formateado
+            let message = `Hola Nomedyc, estoy interesado en este producto:%0A%0A*PRODUCTO:* ${title}%0A*PRECIO:* ${price}`;
+            
+            // Solo agregamos el link de la imagen si parece una URL web (http)
+            // Nota: Si lo estás probando en local (file://), esto enviará la ruta local que no sirve de mucho.
+            // Pero si subes la web a Netlify, enviará el link correcto de la imagen.
+            if (imgUrl.startsWith('http')) {
+                message += `%0A*FOTO DE REFERENCIA:* ${imgUrl}`;
+            }
+
+            message += `%0A%0A¿Está disponible?`;
+
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
